@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>luoai 設定</title>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #ffffff; color: #0d0d0d;
+      }
+      @media (prefers-color-scheme: dark) { body { background: #212121; color: #ececec; } }
+      main { width: 100%; max-width: 460px; padding: 32px 28px; }
+      h1 { font-size: 26px; margin: 0 0 8px; }
+      p { margin: 0 0 20px; line-height: 1.6; opacity: 0.7; font-size: 14px; }
+      label { display: block; font-size: 14px; margin-bottom: 6px; }
+      input {
+        width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 14px;
+        border: 1px solid rgba(128, 128, 128, 0.4); background: transparent; color: inherit; outline: none;
+      }
+      input:focus { border-color: currentColor; }
+      button {
+        margin-top: 14px; width: 100%; padding: 12px 14px; font-size: 16px; border: 0; border-radius: 999px;
+        background: #0d0d0d; color: #fff; cursor: pointer;
+      }
+      @media (prefers-color-scheme: dark) { button { background: #ececec; color: #1a1a1a; } }
+      button:disabled { opacity: 0.5; cursor: default; }
+      #error { color: #d33; font-size: 13px; min-height: 18px; margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>連線到 luoai</h1>
+      <p>輸入你的 luoai 伺服器網址。桌面版會用獨立視窗開啟它，設定會記住。</p>
+      <label for="url">伺服器網址</label>
+      <input id="url" type="text" placeholder="https://你的-luoai-網址" autocomplete="off" spellcheck="false" />
+      <button id="go" type="button">連線</button>
+      <div id="error"></div>
+    </main>
+    <script>
+      const input = document.getElementById("url");
+      const button = document.getElementById("go");
+      const error = document.getElementById("error");
+      window.luoaiDesktop.getServerUrl().then((url) => { if (url) input.value = url; });
+      async function connect() {
+        error.textContent = "";
+        button.disabled = true;
+        const ok = await window.luoaiDesktop.setServerUrl(input.value);
+        button.disabled = false;
+        if (!ok) { error.textContent = "請輸入有效的 http(s) 網址"; return; }
+        window.luoaiDesktop.openApp();
+      }
+      button.addEventListener("click", connect);
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") connect(); });
+    </script>
+  </body>
+</html>

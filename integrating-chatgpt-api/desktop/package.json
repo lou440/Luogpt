@@ -1,0 +1,9 @@
+{
+  "name": "luoai",
+  "productName": "luoai",
+  "version": "1.0.0",
+  "description": "luoai desktop app",
+  "main": "main.js",
+  "author": "luoai",
+  "license": "MIT"
+}
